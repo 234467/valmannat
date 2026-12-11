@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repas de Noël · Choix du menu — valmannat.fr</title>
+<meta name="description" content="Choisissez votre entrée, votre plat et votre dessert pour le repas de Noël au Château Périgny.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="venue">Château Périgny · Restaurant • Hôtel ★★★★★</p>
+    <h1>Repas de Noël · Choix du menu</h1>
+    <p class="dates">Dîner du 24 décembre 2026 · Déjeuner du 25 décembre 2026</p>
+  </header>
+
+  <section class="card" id="identity-card">
+    <h2>Qui êtes-vous ?</h2>
+    <select id="guest-select">
+      <option value="">— Choisissez votre nom —</option>
+    </select>
+    <p class="mode-note" id="mode-note"></p>
+  </section>
+
+  <section id="menu-sections"></section>
+
+  <section class="card" id="recap-card">
+    <h2>Le récap</h2>
+    <p class="progress" id="progress"></p>
+    <div id="counts"></div>
+    <p id="all-done" class="all-done" hidden>Tout le monde a choisi son menu 🎉</p>
+    <table class="recap-table" id="recap-table">
+      <thead>
+        <tr><th>Convive</th><th>Entrée</th><th>Plat</th><th>Dessert</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
