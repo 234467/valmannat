@@ -88,10 +88,28 @@ function saveLocal(all) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 }
 
+function loadShared() {
+  return new Promise((resolve) => {
+    const cb = "__valmannat_cb_" + Date.now();
+    const script = document.createElement("script");
+    window[cb] = (data) => {
+      delete window[cb];
+      script.remove();
+      resolve(data || {});
+    };
+    script.onerror = () => {
+      delete window[cb];
+      script.remove();
+      resolve({});
+    };
+    script.src = SHARED_ENDPOINT + "?callback=" + cb;
+    document.head.appendChild(script);
+  });
+}
+
 async function loadAll() {
   if (SHARED_ENDPOINT) {
-    const res = await fetch(SHARED_ENDPOINT);
-    return res.json();
+    return loadShared();
   }
   return loadLocal();
 }
@@ -100,7 +118,7 @@ async function saveOne(guest, choice) {
   if (SHARED_ENDPOINT) {
     await fetch(SHARED_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ guest, choice })
     });
     return;
