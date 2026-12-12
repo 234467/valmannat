@@ -92,6 +92,50 @@ async function loadAll() {
   return loadLocal();
 }
 
+function loadCounts() {
+  if (!SHARED_ENDPOINT) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const cb = "__valmannat_counts_" + Date.now();
+    const script = document.createElement("script");
+    window[cb] = (data) => {
+      delete window[cb];
+      script.remove();
+      resolve(data || {});
+    };
+    script.onerror = () => {
+      delete window[cb];
+      script.remove();
+      resolve(null);
+    };
+    script.src = SHARED_ENDPOINT + "?counts=1&callback=" + cb;
+    document.head.appendChild(script);
+  });
+}
+
+function renderCounts(counts) {
+  const countsEl = document.getElementById("counts");
+  countsEl.innerHTML = "";
+  if (!counts) return;
+  MENU.forEach((course) => {
+    const h = document.createElement("h3");
+    h.textContent = course.label;
+    countsEl.appendChild(h);
+    course.options.forEach((option) => {
+      const n = (counts[course.key] && counts[course.key][option.id]) || 0;
+      const row = document.createElement("div");
+      row.className = "count-row";
+      const name = document.createElement("span");
+      name.textContent = option.short;
+      const count = document.createElement("span");
+      count.className = "n";
+      count.textContent = n;
+      row.appendChild(name);
+      row.appendChild(count);
+      countsEl.appendChild(row);
+    });
+  });
+}
+
 async function saveOne(guest, choice) {
   if (SHARED_ENDPOINT) {
     await fetch(SHARED_ENDPOINT, {
@@ -195,8 +239,6 @@ function findOption(courseKey, optionId) {
 }
 
 function renderRecap() {
-  const countsEl = document.getElementById("counts");
-  countsEl.innerHTML = "";
   document.getElementById("all-done").hidden = true;
 
   const progress = document.getElementById("progress");
@@ -234,6 +276,7 @@ function renderRecap() {
 
 async function init() {
   state.choices = await loadAll();
+  renderCounts(await loadCounts());
   buildGuestSelect();
   buildMenuSections();
   const note = document.getElementById("mode-note");

@@ -114,6 +114,13 @@ body {
   color: var(--text);
   font-weight: normal;
 }
+.counts-title {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--accent);
+}
+
 .count-row {
   display: flex;
   justify-content: space-between;

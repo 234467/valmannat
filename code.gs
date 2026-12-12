@@ -21,9 +21,25 @@ function readChoices() {
   return data;
 }
 
+function aggregateCounts() {
+  var data = readChoices();
+  var counts = {};
+  Object.keys(data).forEach(function (guest) {
+    ["entree", "plat", "dessert"].forEach(function (course) {
+      var v = data[guest][course];
+      if (v) {
+        counts[course] = counts[course] || {};
+        counts[course][v] = (counts[course][v] || 0) + 1;
+      }
+    });
+  });
+  return counts;
+}
+
 function doGet(e) {
-  var json = JSON.stringify(readChoices());
   var cb = e.parameter.callback;
+  var payload = e.parameter.counts ? aggregateCounts() : readChoices();
+  var json = JSON.stringify(payload);
   if (cb) {
     return ContentService.createTextOutput(cb + "(" + json + ");")
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
