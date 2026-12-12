@@ -38,3 +38,7 @@ La feuille se remplit toute seule : une ligne par invité (Invité, Entrée, Pla
 ## Compteurs anonymisés
 La page affiche en bas une « Répartition anonymisée des choix » (nombre de choix par entrée/plat/dessert, sans aucun nom).
 Après une modification de `code.gs` : dans Apps Script, colle le nouveau code, puis **Déployer → Gérer les déploiements → ✏️ modifier → Nouvelle version** (l'URL de l'application web ne change pas).
+
+## Image de fond personnalisée
+Le fond utilise `assets/fond.jpg` (voilé sombre pour garder le texte lisible ; si l'image est absente, le dégradé Noël s'affiche à la place).
+Pour changer l'image : sur GitHub, **Add file → Upload files**, choisis ta photo et place-la dans `assets/fond.jpg` (photo personnelle ou image libre de droits uniquement), puis fusionne.
