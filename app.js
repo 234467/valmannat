@@ -68,7 +68,7 @@ const MENU = [
   }
 ];
 
-const SHARED_ENDPOINT = "";
+const SHARED_ENDPOINT = "https://script.google.com/macros/s/AKfycbx4vRnXaP8mIeiyPzwuZ336dX-V-K3jIIMLHepkfQS0ze2zS5_py8bloCrfRf7O5bH4yQ/exec";
 const STORAGE_KEY = "valmannat-choices-v1";
 
 const state = {
