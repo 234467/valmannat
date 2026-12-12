@@ -42,3 +42,6 @@ Après une modification de `code.gs` : dans Apps Script, colle le nouveau code, 
 ## Image de fond personnalisée
 Le fond utilise `assets/fond.jpg` (voilé sombre pour garder le texte lisible ; si l'image est absente, le dégradé Noël s'affiche à la place).
 Pour changer l'image : sur GitHub, **Add file → Upload files**, choisis ta photo et place-la dans `assets/fond.jpg` (photo personnelle ou image libre de droits uniquement), puis fusionne.
+
+## Séminaire (janvier 2027)
+La page affiche désormais le programme du séminaire (27–28 janvier 2027) et la liste des participants triée par nom de famille. Le choix de menu et la feuille Google Sheets ne sont plus utilisés.
