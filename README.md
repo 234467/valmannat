@@ -34,3 +34,7 @@ Les choix sont uniquement transmis à la feuille Google Sheets de l'organisateur
 6. Pousse la modification (branche + pull request) : GitHub Pages redéploie automatiquement le site.
 
 La feuille se remplit toute seule : une ligne par invité (Invité, Entrée, Plat, Dessert). L'organisateur consulte les choix uniquement dans cette feuille privée. Pour renforcer la confidentialité, vider régulièrement les lignes existantes.
+
+## Compteurs anonymisés
+La page affiche en bas une « Répartition anonymisée des choix » (nombre de choix par entrée/plat/dessert, sans aucun nom).
+Après une modification de `code.gs` : dans Apps Script, colle le nouveau code, puis **Déployer → Gérer les déploiements → ✏️ modifier → Nouvelle version** (l'URL de l'application web ne change pas).
