@@ -3,44 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Réunion · Choix du menu — valmannat.fr</title>
-<meta name="description" content="Choisissez votre entrée, votre plat et votre dessert pour la réunion au Château Périgny.">
+<title>Séminaire Indena · 27–28 janvier 2027 — valmannat.fr</title>
+<meta name="description" content="Programme du séminaire Indena au Château Périgny, les 27 et 28 janvier 2027.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="page">
   <header class="hero">
-    <p class="venue">Château Périgny · Restaurant • Hôtel ★★★★★</p>
-    <h1>🎄 Réunion · Choix du menu</h1>
-    <p class="dates">Réunion du 27 janvier 2027 au 28 janvier 2027</p>
+    <p class="venue">Indena · Séminaire d'entreprise — Château Périgny</p>
+    <h1>🏰 Séminaire Indena</h1>
+    <p class="dates">27 – 28 janvier 2027</p>
     <div class="actions">
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=40+Rue+des+Coteaux,+86190+Vouillé,+France" target="_blank" rel="noopener">🗺️ Itinéraire</a>
       <a class="btn" href="https://www.chateau-perigny.com/fr/" target="_blank" rel="noopener">🏰 Site du Château</a>
     </div>
   </header>
 
-  <section class="card" id="identity-card">
-    <h2>Qui êtes-vous ?</h2>
-    <select id="guest-select">
-      <option value="">— Choisissez votre nom —</option>
-    </select>
-    <p class="mode-note" id="mode-note"></p>
+  <section class="card">
+    <h2>Programme</h2>
+    <p class="intro">Première réunion de la société Indena, marquant la mise en place du nouveau directeur.</p>
+
+    <h3 class="day">Mercredi 27 janvier 2027</h3>
+    <ul class="timeline">
+      <li><span class="time">9h00</span><div>Arrivée au Château de Périgny</div></li>
+      <li><span class="time">9h15</span><div>Pause gourmande</div></li>
+      <li><span class="time">9h45</span><div>Démarrage de la réunion</div></li>
+      <li><span class="time">12h30 – 14h00</span><div>Déjeuner</div></li>
+      <li><span class="time">14h30</span><div>Activité en équipes : 2 équipes en création culinaire et 2 équipes en activités ludiques. Après 1h45 : changement des groupes, pause gourmande bien méritée, puis rotation des groupes</div></li>
+      <li><span class="time">18h00 – 18h30</span><div>Fin des activités et installation dans les chambres</div></li>
+      <li><span class="time">19h30</span><div>Apéritif et proclamation des résultats des activités</div></li>
+      <li><span class="time">23h00</span><div>Fin de la soirée</div></li>
+    </ul>
+
+    <h3 class="day">Jeudi 28 janvier 2027</h3>
+    <ul class="timeline">
+      <li><span class="time">9h00 – 12h30</span><div>Réunion de travail</div></li>
+      <li><span class="time">12h30</span><div>Déjeuner</div></li>
+      <li><span class="time">14h00 – 17h00</span><div>Réunion de travail</div></li>
+      <li><span class="time">17h30</span><div>Fin du séminaire et départ</div></li>
+    </ul>
   </section>
 
-  <section id="menu-sections"></section>
-
-  <section class="card" id="recap-card">
-    <h2>Votre menu</h2>
-    <p class="progress" id="progress"></p>
-    <h3 class="counts-title">Répartition anonymisée des choix</h3>
-    <div id="counts"></div>
-    <p id="all-done" class="all-done" hidden>Tout le monde a choisi son menu 🎉</p>
-    <table class="recap-table" id="recap-table">
-      <thead>
-        <tr><th>Convive</th><th>Entrée</th><th>Plat</th><th>Dessert</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+  <section class="card">
+    <h2>Participants</h2>
+    <ul class="guests" id="guest-list"></ul>
   </section>
 </main>
 <script src="app.js"></script>
