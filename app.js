@@ -1,14 +1,21 @@
 const GUESTS = [
-  "Adam MARTIN",
-  "Valérie MARTIN",
-  "Barack OBAMA",
-  "Gary COOPER",
-  "Eric CANTONA",
-  "Bernadette MANNAT",
-  "Phil MARTIN",
-  "Ranju MARTIN",
-  "Françoise LATOULIE",
-  "Michelle OBAMA"
+  "Reynald LAMPIN",
+  "Christine MAIGNANT",
+  "Aurore MAMI",
+  "Aurélie MORTIER",
+  "Francesca GOUBAUD",
+  "Isabelle CODEVELLE",
+  "Grégory LONGUET",
+  "Cyril BENNEVAULT",
+  "Kevin MOITAL",
+  "Charles-Edouard BARTHES",
+  "Caroline EUGENE",
+  "Séverine VILLE",
+  "Stéphane KERNEIS",
+  "Christophe DELAHAYE",
+  "Claudia THOMAS",
+  "Yann MANSAIS",
+  "Valérie MARTIN"
 ];
 
 const MENU = [
