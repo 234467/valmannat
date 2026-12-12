@@ -88,29 +88,7 @@ function saveLocal(all) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 }
 
-function loadShared() {
-  return new Promise((resolve) => {
-    const cb = "__valmannat_cb_" + Date.now();
-    const script = document.createElement("script");
-    window[cb] = (data) => {
-      delete window[cb];
-      script.remove();
-      resolve(data || {});
-    };
-    script.onerror = () => {
-      delete window[cb];
-      script.remove();
-      resolve({});
-    };
-    script.src = SHARED_ENDPOINT + "?callback=" + cb;
-    document.head.appendChild(script);
-  });
-}
-
 async function loadAll() {
-  if (SHARED_ENDPOINT) {
-    return loadShared();
-  }
   return loadLocal();
 }
 
@@ -217,59 +195,41 @@ function findOption(courseKey, optionId) {
 }
 
 function renderRecap() {
-  const all = state.choices;
-  const total = GUESTS.length;
-  const done = GUESTS.filter((g) => {
-    const c = all[g];
-    return c && c.entree && c.plat && c.dessert;
-  }).length;
-
-  document.getElementById("progress").innerHTML =
-    "Menus choisis <strong>" + done + " / " + total + "</strong>";
-  document.getElementById("all-done").hidden = done !== total;
-
   const countsEl = document.getElementById("counts");
   countsEl.innerHTML = "";
-  MENU.forEach((course) => {
-    const h = document.createElement("h3");
-    h.textContent = course.label;
-    countsEl.appendChild(h);
-    course.options.forEach((option) => {
-      const n = GUESTS.filter((g) => all[g] && all[g][course.key] === option.id).length;
-      const row = document.createElement("div");
-      row.className = "count-row";
-      const name = document.createElement("span");
-      name.textContent = option.short;
-      const count = document.createElement("span");
-      count.className = "n";
-      count.textContent = n;
-      row.appendChild(name);
-      row.appendChild(count);
-      countsEl.appendChild(row);
-    });
-  });
+  document.getElementById("all-done").hidden = true;
 
+  const progress = document.getElementById("progress");
   const tbody = document.querySelector("#recap-table tbody");
   tbody.innerHTML = "";
-  GUESTS.forEach((guest) => {
-    const tr = document.createElement("tr");
-    const nameTd = document.createElement("td");
-    nameTd.textContent = guest;
-    tr.appendChild(nameTd);
-    ["entree", "plat", "dessert"].forEach((courseKey) => {
-      const td = document.createElement("td");
-      const c = all[guest];
-      if (c && c[courseKey]) {
-        const opt = findOption(courseKey, c[courseKey]);
-        td.textContent = opt ? opt.short : "—";
-      } else {
-        td.textContent = "—";
-        td.className = "pending";
-      }
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
+
+  if (!state.guest) {
+    progress.textContent = "Sélectionnez votre nom ci-dessus pour renseigner votre menu.";
+    return;
+  }
+
+  const c = currentChoice();
+  const complete = c.entree && c.plat && c.dessert;
+  progress.innerHTML = complete
+    ? "Votre menu est bien enregistré ✔"
+    : "Complétez votre entrée, votre plat et votre dessert.";
+
+  const tr = document.createElement("tr");
+  const nameTd = document.createElement("td");
+  nameTd.textContent = state.guest;
+  tr.appendChild(nameTd);
+  ["entree", "plat", "dessert"].forEach((courseKey) => {
+    const td = document.createElement("td");
+    if (c[courseKey]) {
+      const opt = findOption(courseKey, c[courseKey]);
+      td.textContent = opt ? opt.short : "—";
+    } else {
+      td.textContent = "—";
+      td.className = "pending";
+    }
+    tr.appendChild(td);
   });
+  tbody.appendChild(tr);
 }
 
 async function init() {
@@ -278,7 +238,7 @@ async function init() {
   buildMenuSections();
   const note = document.getElementById("mode-note");
   note.textContent = SHARED_ENDPOINT
-    ? "Vos choix sont partagés avec tous les invités."
+    ? "Votre choix est transmis uniquement à l'organisateur du repas ; les autres invités ne voient pas votre menu."
     : "Mode démo : les choix sont enregistrés uniquement dans ce navigateur.";
   renderMenu();
   renderRecap();
